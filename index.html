@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yan Torres</title>
+<meta name="description" content="Página pessoal de Yan Torres — professor no PPGSis (UFC).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#/" class="brand">Yan Torres <span class="brand-sub">PPGSis · UFC</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="mainnav" id="mainNav">
+      <a href="#/" data-route="inicio">Início</a>
+      <a href="#/sobre" data-route="sobre">Sobre</a>
+      <a href="#/publicacoes" data-route="publicacoes">Publicações</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-trigger" id="discTrigger" aria-expanded="false" aria-haspopup="true">
+          Disciplinas <svg class="chev" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-dropdown-menu" id="discMenu">
+          <a href="#/disciplinas/analise-dados" data-route="analise-dados">
+            <span class="dd-title">Análise de Dados</span>
+            <span class="dd-code">CHS0037 — Análise multivariada e sua aplicação em Sistemática e Conservação</span>
+          </a>
+        </div>
+      </div>
+      <a href="#/contato" data-route="contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ===================== INÍCIO ===================== -->
+  <section id="view-inicio" class="view">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Análise de Dados · Estatística · R</p>
+        <h1>Yan Torres</h1>
+        <p class="hero-lede">Analista de dados com Doutorado em Sistemática, Uso e Conservação da Biodiversidade (UFC).<br>
+          Trabalho com estatística aplicada, modelagem, visualização de dados e R: unindo rigor acadêmico a soluções práticas de análise.</p>
+        <div class="hero-actions">
+          <a href="#/disciplinas/analise-dados" class="btn btn-primary">Disciplina Análise de Dados</a>
+          <a href="#/sobre" class="btn btn-ghost">Sobre mim</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div id="pcaHero" role="img" aria-label="Gráfico de análise de componentes principais, interativo — arraste para girar os eixos"></div>
+      </div>
+    </div>
+
+    <div class="section-narrow">
+      <h2 class="section-title">Nesta página</h2>
+      <div class="index-grid">
+        <a href="#/sobre" class="index-card">
+          <span class="index-card-label">Sobre</span>
+          <span class="index-card-desc">Trajetória e linhas de pesquisa.</span>
+        </a>
+        <a href="#/publicacoes" class="index-card">
+          <span class="index-card-label">Publicações</span>
+          <span class="index-card-desc">Artigos e produção científica.</span>
+        </a>
+        <a href="#/disciplinas/analise-dados" class="index-card">
+          <span class="index-card-label">Disciplinas</span>
+          <span class="index-card-desc">Materiais da disciplina CHS0037.</span>
+        </a>
+        <a href="#/contato" class="index-card">
+          <span class="index-card-label">Contato</span>
+          <span class="index-card-desc">E-mail, Lattes e redes.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section id="view-sobre" class="view">
+    <div class="section-narrow page-head">
+      <p class="eyebrow">Sobre</p>
+      <h1>Yan Torres</h1>
+    </div>
+    <div class="section-narrow prose">
+      <p>
+        Biólogo, doutor em Sistemática, Uso e Conservação da Biodiversidade pela Universidade Federal do Ceará (UFC) e mestre em Ecologia Aplicada pela Université de Poitiers (França). Atua como Professor Visitante no Departamento de Biologia da UFC, onde desenvolve pesquisas na linha de tecnologias ômicas aplicadas à conservação de espécies ameaçadas, com ênfase em genômica e transcriptômica. Tem experiência em genética de populações, ecologia molecular, bioinformática e análise de dados aplicados à conservação de elasmobrânquios neotropicais, com destaque para raias de água doce (Potamotrygoninae). Membro do Grupo de Especialistas em Tubarões da IUCN (SSC Shark Specialist Group), atuando em avaliações de risco de extinção e delimitação de áreas prioritárias para conservação de tubarões e raias. Revisor de periódicos científicos nacionais e internacionais nas áreas de genética, ecologia e biologia da conservação. Fundador do <strong>ConsEst</strong>, espaço que oferece treinamento, suporte e mentoria em análise de dados para diferentes áreas científicas.
+      </p>
+      <p>
+        Atualmente é professor no <strong>PPGSis</strong> (Programa de Pós-Graduação em
+        Sistemática, Uso e Conservação da Biodiversidade) da Universidade Federal do Ceará,
+        onde leciona as disciplinas <a href="#/disciplinas/analise-dados">CHS0037 — Análise
+        multivariada e sua aplicação em Sistemática e Conservação</a> e Bioinformática.
+      </p>
+      <h2>Linhas de pesquisa</h2>
+      <ul class="tag-list">
+        <li>Conservação de Elasmobrânquios</li>
+        <li>Genética</li>
+        <li>Análise de Dados</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICAÇÕES ===================== -->
+  <section id="view-publicacoes" class="view">
+    <div class="section-narrow page-head">
+      <p class="eyebrow">Publicações</p>
+      <h1>Produção científica</h1>
+      <p class="page-lede">Lista completa e atualizada: <a href="https://lattes.cnpq.br/1328067016469757" id="lattesLink" target="_blank" rel="noopener">Currículo Lattes</a> · <a href="https://orcid.org/0000-0001-5520-4092" id="orcidLink" target="_blank" rel="noopener">ORCID</a></p>
+    </div>
+    <div class="section-narrow">
+
+      <h2 class="pub-subhead">Artigos em periódicos</h2>
+      <ol class="pub-list">
+        <li>
+          <span class="pub-year">2025</span>
+          <span class="pub-entry">Sayer, C. A. et al. (incl. <strong>Torres, Y.</strong>). One-quarter of freshwater fauna threatened with extinction. <em>Nature</em>, v.638, p.138–145.</span>
+        </li>
+        <li>
+          <span class="pub-year">2025</span>
+          <span class="pub-entry">Alvarenga, M. M.; Bunholi, I. V. et al. (incl. <strong>Torres, Y.</strong>). Rapid DNA/eDNA-Based ID Tools for Improved Chondrichthyan Monitoring and Management. <em>Molecular Ecology Resources</em>, v.25, p.e70044.</span>
+        </li>
+        <li>
+          <span class="pub-year">2023</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Rotundo, M. M.; Vianna, M.; Charvet, P.; Faria, V. V.; Oliveira, C.; Foresti, F.; Cruz, V. P. Population structure of the critically endangered Brazilian guitarfish <em>Pseudobatos horkelii</em> (Rhinobatidae) revealed by ddRADseq. <em>Aquatic Conservation: Marine and Freshwater Ecosystems</em>, v.34, p.e4035.</span>
+        </li>
+        <li>
+          <span class="pub-year">2023</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Charvet, M.; Faria, V. V.; Charvet, P. Dots in the dark: dorsal polychromatism in the endemic Xingu Freshwater Stingray. <em>Journal of Zoology</em>, v.321, p.165–174.</span>
+        </li>
+        <li>
+          <span class="pub-year">2023</span>
+          <span class="pub-entry">Lima, A. K. M.; Carvalho, A. V. F.; Pinheiro, S. K. P.; <strong>Torres, Y.</strong> et al. Effect of TiO₂ Microparticles in Lettuce (<em>Lactuca sativa</em> L.) Seeds and Seedlings. <em>Bulletin of Environmental Contamination and Toxicology</em>, v.110, p.115.</span>
+        </li>
+        <li>
+          <span class="pub-year">2022</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Faria, V. V.; Charvet, P. Current status and future perspectives of Neotropical freshwater stingrays (Potamotrygoninae, Myliobatiformes) genetics. <em>Environmental Biology of Fishes</em>, v.105, p.1111–1127.</span>
+        </li>
+        <li>
+          <span class="pub-year">2022</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Charvet, P.; Faria, V. V.; Castro, A. L. F. Evidence of multiple paternity for the endemic Xingu River stingray. <em>Journal of Fish Biology</em>, v.100, p.1315–1318.</span>
+        </li>
+        <li>
+          <span class="pub-year">2015</span>
+          <span class="pub-entry">Lopes-Marques, M.; Delgado, I. L. S.; Ruivo, R.; <strong>Torres, Y.</strong> et al. The Origin and Diversity of Cpt1 Genes in Vertebrate Species. <em>PLOS ONE</em>, v.10, p.e0138447.</span>
+        </li>
+        <li>
+          <span class="pub-year">2015</span>
+          <span class="pub-entry">Ferreira, G. F. A.; Almeida, S. M.; <strong>Torres, Y. T. P.</strong> Predadores de <em>Didemnum psammatodes</em> (Sluiter, 1895) (Chordata: Tunicata) observados na praia do Paraíso, Cabo de Santo Agostinho. <em>Revista Nordestina de Zoologia</em>, v.9, p.16.</span>
+        </li>
+        <li>
+          <span class="pub-year">2014</span>
+          <span class="pub-entry">Bulnes, V. N.; <strong>Torres, Y.</strong> <em>Pseudoceros astrorum</em>, a new species of Polycladida (Cotylea, Pseudocerotidae) from Northeastern Brazil. <em>Zootaxa</em>, v.3881, p.94.</span>
+        </li>
+      </ol>
+
+      <h2 class="pub-subhead">Capítulos de livro</h2>
+      <ol class="pub-list">
+        <li>
+          <span class="pub-year">2024</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Charvet, P.; Miranda, G. River Jewels. In: <em>The Global Status of Sharks, Rays, and Chimaeras</em>, ed.1. Gland, Suíça: IUCN, p.2022–2034.</span>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Charvet, P.; Miranda, G. Bolivia. In: <em>The Global Status of Sharks, Rays, and Chimaeras</em>, ed.1. Gland, Suíça: IUCN, p.434–438.</span>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <span class="pub-entry"><strong>Torres, Y.</strong>; Charvet, P.; Miranda, G. Paraguay. In: <em>The Global Status of Sharks, Rays, and Chimaeras</em>, ed.1. Gland, Suíça: IUCN, p.523–526.</span>
+        </li>
+        <li>
+          <span class="pub-year">2022</span>
+          <span class="pub-entry">Jeanson, A. L. et al. (incl. <strong>Torres, Y.</strong>). Inland Fisheries Management — Case Studies of Inland Fish. In: <em>Encyclopedia of Inland Waters</em>, ed.2. Elsevier, p.343–354.</span>
+        </li>
+      </ol>
+
+      <p class="pub-subhead">
+        Também colaborador em mais de 30 avaliações de espécies de raias de água doce
+        neotropicais para a <strong>IUCN Red List</strong> (2022–2025), como avaliador principal
+        ou coautor.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== CONTATO ===================== -->
+  <section id="view-contato" class="view">
+    <div class="section-narrow page-head">
+      <p class="eyebrow">Contato</p>
+      <h1>Fale comigo</h1>
+    </div>
+    <div class="section-narrow">
+      <dl class="contact-list">
+        <div class="contact-row">
+          <dt>E-mail</dt>
+          <dd><a href="mailto:yan.torres@ufc.br">yan.torres@ufc.br</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>Instituição</dt>
+          <dd>PPGSis — Universidade Federal do Ceará, Fortaleza, CE</dd>
+        </div>
+        <div class="contact-row">
+          <dt>Lattes</dt>
+          <dd><a href="https://lattes.cnpq.br/1328067016469757" target="_blank" rel="noopener">lattes.cnpq.br/1328067016469757</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>ORCID</dt>
+          <dd><a href="https://orcid.org/0000-0001-5520-4092" target="_blank" rel="noopener">0000-0001-5520-4092</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/yanttp" target="_blank" rel="noopener">github.com/yanttp</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== DISCIPLINA: ANÁLISE DE DADOS (CHS0037) ===================== -->
+  <section id="view-analise-dados" class="view">
+    <div class="course-hero">
+      <div class="course-hero-inner">
+        <p class="eyebrow">Disciplina · PPGSis</p>
+        <h1>Análise de Dados</h1>
+        <p class="course-code">CHS0037 — Análise multivariada e sua aplicação em Sistemática e Conservação</p>
+        <p class="course-meta">4 créditos (64h) · Prof. Dr. Yan Torres · 2026.2</p>
+      </div>
+    </div>
+
+    <nav class="course-tabs" id="courseTabs">
+      <button data-tab="ementa" class="course-tab is-active">Ementa</button>
+      <button data-tab="cronograma" class="course-tab">Cronograma</button>
+      <button data-tab="avaliacao" class="course-tab">Avaliação</button>
+      <button data-tab="materiais" class="course-tab">Materiais</button>
+      <button data-tab="bibliografia" class="course-tab">Bibliografia</button>
+      <button data-tab="template" class="course-tab">Template do projeto</button>
+    </nav>
+
+    <div class="course-body section-narrow">
+
+      <div class="course-panel is-active" data-panel="ementa">
+        <h2>Ementa</h2>
+        <p class="prose-p">
+          Introdução aos principais métodos de análise multivariada aplicados a dados de
+          sistemática, ecologia de comunidades e conservação da biodiversidade (ordenação,
+          classificação e testes de hipóteses multivariados) com ênfase em implementação
+          prática no ambiente R.
+        </p>
+      </div>
+
+      <div class="course-panel" data-panel="cronograma">
+        <h2>Cronograma</h2>
+        <p class="prose-p">Curso intensivo, de 17/08 a 04/09 de 2026, com aulas de segunda a
+        quinta, das 8h às 12h nas duas primeiras semanas. Sextas livres para desenvolvimento
+        do projeto. Última semana reservada para tira-dúvidas e apresentações finais.</p>
+        <div class="table-wrap">
+          <table class="cronograma-table">
+            <thead>
+              <tr><th></th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>Semana 1</th><td>Aula 01</td><td>Aula 02</td><td>Aula 03</td><td>Aula 04</td><td>Livre</td></tr>
+              <tr><th>Semana 2</th><td>Aula 05</td><td>Aula 06</td><td>Aula 07</td><td>Aula 08</td><td>Livre</td></tr>
+              <tr><th>Semana 3</th><td colspan="4">Tira-dúvidas / desenvolvimento do projeto</td><td>Apresentações</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="course-panel" data-panel="avaliacao">
+        <h2>Avaliação</h2>
+        <p class="prose-p">A nota final é composta pelo projeto individual de análise de dados, avaliado em três partes:</p>
+        <div class="eval-grid">
+          <div class="eval-card">
+            <span class="eval-weight">20%</span>
+            <span class="eval-label">Checkpoint</span>
+          </div>
+          <div class="eval-card">
+            <span class="eval-weight">40%</span>
+            <span class="eval-label">Apresentação</span>
+          </div>
+          <div class="eval-card">
+            <span class="eval-weight">40%</span>
+            <span class="eval-label">Relatório escrito</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-panel" data-panel="materiais">
+        <h2>Materiais</h2>
+        <p class="prose-p">Slides e scripts de cada aula. Baixe e mantenha na sua cópia do
+        <a href="#/disciplinas/analise-dados/template">repositório-template</a> do projeto.</p>
+
+        <nav class="aula-tabs" id="aulaTabs">
+          <button data-aula="aula01" class="aula-tab is-active">Aula 01</button>
+          <button data-aula="aula02" class="aula-tab" disabled>Aula 02</button>
+          <button data-aula="aula03" class="aula-tab" disabled>Aula 03</button>
+          <button data-aula="aula04" class="aula-tab" disabled>Aula 04</button>
+        </nav>
+
+        <div class="aula-panel is-active" data-aula-panel="aula01">
+          <div class="material-cards">
+            <a class="material-card" href="assets/materiais/aula01/slide.pdf" download>
+              <span class="material-tag">PDF</span>
+              <h3>Slide — Aula 01</h3>
+              <p>Introdução à disciplina, Git e GitHub.</p>
+            </a>
+            <a class="material-card" href="assets/materiais/aula01/script.R" download>
+              <span class="material-tag">.R</span>
+              <h3>Script — Aula 01</h3>
+              <p>Script comentado usado em aula.</p>
+            </a>
+          </div>
+        </div>
+
+        <div class="aula-panel" data-aula-panel="aula02">
+          <p class="repo-note">Material ainda não publicado.</p>
+        </div>
+        <div class="aula-panel" data-aula-panel="aula03">
+          <p class="repo-note">Material ainda não publicado.</p>
+        </div>
+        <div class="aula-panel" data-aula-panel="aula04">
+          <p class="repo-note">Material ainda não publicado.</p>
+        </div>
+      </div>
+
+      <div class="course-panel" data-panel="bibliografia">
+        <h2>Bibliografia</h2>
+        <ul class="biblio-list">
+    <li>LEGENDRE, P.; LEGENDRE, L. <em>Numerical Ecology</em>. 3. ed. Amsterdam: Elsevier, 2012.</li>
+    <li>BORCARD, D.; GILLET, F.; LEGENDRE, P. <em>Numerical Ecology with R</em>. 2. ed. Cham: Springer, 2018.</li>
+    <li>DA SILVA, F. R.; GONÇALVES-SOUZA, T.; PATERNO, G. B.; PROVETE, D. B.; VANCINE, M. H. <em>Análises Ecológicas no R</em>. Recife, PE; São Paulo: Nupeea; Canal 6, 2022. Disponível em: <a href="https://analises-ecologicas.com/" target="_blank" rel="noopener">analises-ecologicas.com</a>.</li>
+
+        </ul>
+      </div>
+
+      <div class="course-panel" data-panel="template">
+        <h2>Template do projeto</h2>
+        <p class="prose-p">Todo projeto final é desenvolvido a partir do repositório-template,
+        já estruturado em pastas (<code>00_aulas</code> → <code>06_relatorio</code>), com
+        <code>.gitignore</code>, <code>.Rproj</code> e um script inicial comentado.</p>
+        <a class="btn btn-primary" href="https://github.com/yanttp/projeto-CHS0037/generate" target="_blank" rel="noopener">Usar o template no GitHub</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Dr. Yan Torres - PPGSis, Universidade Federal do Ceará</p>
+  <p>Ciência de dados para quem tem dados (e também umas dúvidas sobre o que fazer com eles).</p>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
