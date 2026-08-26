@@ -1,7 +1,7 @@
 # -------------------
 # Título: Aula 04 
 # Nome: 
-# Data: 25/09/2025
+# Data: 24/08/2026
 # Descrição: APROVEITEM QUE É PROMOÇÃO !!!!!! Script pronto para preencher -
 # Aula visualização de dados
 # -------------------
@@ -19,76 +19,107 @@ library(paletteer)
 
 # Importando dados
 penguins <- palmerpenguins::penguins
-gambas <- read_csv("1 . Raw Data/possum.csv")
+gambas <- read_csv("01_dados_brutos/possum.csv")
 
 # Entendendo ggplot -------------------------------------------------------
 
-# 1 camada
+# 1 camada - Dados
 ggplot(data = penguins)
-# 2 camada
+
+# 2 camada - Mapeamento
 ggplot(
   data = penguins,
   mapping = aes(x = flipper_length_mm, y = body_mass_g)
 )
-# 3 camada
+# 3 camada - Geometria (Forma do meu gráfico)
 ggplot(
   data = penguins,
   mapping = aes(x = flipper_length_mm, y = body_mass_g)
 ) +
   geom_point()
-# 4 camada
+# 4 camada - Personaliza a geometria
 ggplot(
   data = penguins,
   mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
 ) +
   geom_point()
-# 5 camada
+# 5 camada - Relação estatística entre os dados
 ggplot(
   data = penguins,
   mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
 ) +
   geom_point() +
   geom_smooth(method = "lm")
-# 6 camada 
+# 6 camada- Facetas (dividir o gráfico em mais baseado em uma variavel)
 ggplot(
   data = penguins,
-  mapping = aes(x = flipper_length_mm, y = body_mass_g)
+  mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
 ) +
-  geom_point(mapping = aes(color = species)) +
-  geom_smooth(method = "lm")
-# 7 camada
-ggplot(
-  data = penguins,
-  mapping = aes(x = flipper_length_mm, y = body_mass_g)
-) +
-  geom_point(mapping = aes(color = species, shape = species)) +
-  geom_smooth(method = "lm")
-# 8 camada
-ggplot(
-  data = penguins,
-  mapping = aes(x = flipper_length_mm, y = body_mass_g)
-) +
-  geom_point(aes(color = species, shape = species)) +
+  geom_point() +
   geom_smooth(method = "lm") +
+  facet_grid(. ~ species)
+
+# 7 camada - Escalas
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
+) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  lims(x = c(0, 230), y = c(0, 6500)) + # Uma forma de determinar os eixos
+  facet_grid(. ~ species)
+
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
+) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  scale_x_continuous(limits = c(160, 250), breaks = seq(160, 250, 15)) + # Uma forma de determinar os eixos
+  scale_y_continuous(limits = c(2600, 6400), breaks = seq(2600, 6400, 500)) + # Uma forma de determinar os eixos
+  facet_grid(species ~ .) # Alterar para linhas
+
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
+) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  scale_x_continuous(limits = c(160, 250), breaks = seq(160, 250, 15)) + # Uma forma de determinar os eixos
+  scale_y_continuous(limits = c(2600, 6400), breaks = seq(2600, 6400, 500)) + # Uma forma de determinar os eixos
+  facet_wrap(vars(species), nrow = 3) # Alterar para linhas
+
+
+# 8 camada - Temas dos Gráficos (Visual)
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm, y = body_mass_g, color = species)
+) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  scale_x_continuous(limits = c(160, 250), breaks = seq(160, 250, 15)) + # Uma forma de determinar os eixos
+  scale_y_continuous(limits = c(2600, 6400), breaks = seq(2600, 6400, 500)) + # Uma forma de determinar os eixos
+  facet_wrap(vars(species), nrow = 3) + # Alterar para linhas
   labs(
     title = "Body mass and flipper length",
     subtitle = "Dimensions for Adelie, Chinstrap, and Gentoo Penguins",
     x = "Flipper length (mm)", y = "Body mass (g)",
     color = "Species", shape = "Species"
   ) +
-  theme_bw()
+  theme_classic()
 
 
 # Descrevendo Variaveis ---------------------------------------------------
-# Nome do gráfico? Tipo de variável?
+# Barplot (Resposta (x) - Qualitativa/Quantitativa)
 ggplot(penguins, aes(x = species)) +
   geom_bar()
 
 penguins |> 
   ggplot(aes(x = fct_infreq(species))) +
-  geom_bar()
+  geom_bar() +
+  theme_classic()
 
-# Nome do gráfico? Tipo de variável?
+# Histograma (Quantitativa)
 # O que binwidth faz?  
 
 ggplot(penguins, aes(x = body_mass_g)) +
@@ -100,32 +131,34 @@ ggplot(penguins, aes(x = body_mass_g)) +
 ggplot(penguins, aes(x = body_mass_g)) +
   geom_histogram(binwidth = 2000)
 
-# Nome do gráfico? Tipo de variável?
+# Gráfico de Densidade (Quantitativa)
 ggplot(penguins, aes(x = body_mass_g)) +
   geom_density()
 
-# O que mudou ? 
+# Largura da Linhas e Sombra no gráfico
 ggplot(penguins, aes(x = body_mass_g, color = species)) +
-  geom_density(linewidth = 0.75)
+  geom_density(linewidth = 1)
 
 ggplot(penguins, aes(x = body_mass_g, color = species, fill = species)) +
-  geom_density(alpha = 0.5)
+  geom_density(alpha = 0.35) # alpha = transparencia
 
-# Nome do gráfico? Tipo de variável?
+# Boxplot (Res (Categorica) - X, Expl - Y (Quantitativa))
 ggplot(penguins, aes(x = species, y = body_mass_g)) +
   geom_boxplot()
 
-ggplot(penguins, aes(x = body_mass_g, color = species, fill = species)) +
-  geom_density(alpha = 0.5)
+ggplot(penguins, aes(x = species,  fill = species, y = body_mass_g)) +
+  geom_boxplot(alpha = 0.5)
 
 # Duas Variáveis Categóricas ----------------------------------------------
-# Qual a diferença? 
+# Barplot (Empilhado) 
 ggplot(penguins, aes(x = island, fill = species)) +
   geom_bar()
 
 ggplot(penguins, aes(x = island, fill = species)) +
   geom_bar(position = "fill")
 
+ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar(position = "dodge")
 
 # 2 Variáveis Númericas ---------------------------------------------------
 ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
@@ -146,9 +179,7 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
 
 ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
   geom_point()
-ggsave(filename = "penguin-plot.png")
-
-data()
+ggsave(filename = "04_graficos/plot_dispersao.png", dpi = 600)
 
 
 # O que cada comando faz? -------------------------------------------------
@@ -212,7 +243,7 @@ ggplot(data = penguins, aes(x = comprimento_nadadeira,
 ggplot(data = penguins, aes(x = comprimento_nadadeira,
                             fill = especies)) +
   geom_histogram(alpha = .4, position = "identity") +
-  scale_fill_paletteer_d("wesanderson::AsteroidCity1") +
+  scale_fill_paletteer_d("palettetown::meganium") +
   theme_bw(base_size = 14) +
   labs(x = "Comprimento da nadadeira (mm)",
        y = "Frequência absoluta", fill = "Espécies")
